@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e6efdf">
+<title>A Christmas Invitation</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #e6efdf, #f8f1df);
+  font-family: 'Trebuchet MS', sans-serif;
+  color: #496348;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  background: #fffdf5;
+  padding: 35px 25px;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 390px;
+  box-shadow: 0 12px 35px rgba(68, 100, 64, 0.15);
+  border: 2px solid #d5e4ca;
+}
+
+.matcha {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  color: #537b50;
+  font-size: 27px;
+}
+
+h2 {
+  font-size: 21px;
+  color: #52744e;
+  line-height: 1.5;
+  margin: 25px 0;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 15px 0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  min-height: 55px;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 13px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.yes {
+  background: #71956a;
+  color: white;
+}
+
+.no {
+  background: #eee5d9;
+  color: #78695d;
+  position: fixed;
+  z-index: 10;
+  transition: left 0.12s ease, top 0.12s ease;
+}
+
+#response {
+  margin-top: 22px;
+  font-weight: bold;
+  color: #52744e;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #899781;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="matcha">🍵🎄</div>
+
+  <h1>Hey, Matcha Girl 🌹</h1>
+
+  <p>
+    I've noticed you've been a little too
+    <b>coupled up with your house</b> lately...
+  </p>
+
+  <p>
+    So I think it's time to get you out for a
+    little Christmas night adventure.
+  </p>
+
+  <p>
+    We could grab some matcha, enjoy the
+    Christmas lights, and maybe do a little
+    reindeer sightseeing.
+  </p>
+
+  <p>
+    I promise I'll make it worth leaving the house for.
+  </p>
+
+  <h2>
+    Would you like to hang out with me for Christmas? 💘
+  </h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="yes()">
+      YES, LET'S GO
+    </button>
+
+    <button class="no" id="noButton" onclick="no()">
+      NO
+    </button>
+  </div>
+
+  <div id="response"></div>
+
+  <div class="footer">
+    A little matcha, a little Christmas magic, and maybe a date.
+  </div>
+
+</div>
+
+<script>
+
+const noButton = document.getElementById("noButton");
+let attempts = 0;
+
+function no() {
+  attempts++;
+
+  const messages = [
+    "Wait... are you sure? 🌹",
+    "Really? You're turning down matcha? 💘",
+    "I think you should reconsider that decision.",
+    "One more chance... Christmas matcha?",
+    "Are you absolutely, positively sure?"
+  ];
+
+  const message = messages[
+    Math.min(attempts - 1, messages.length - 1)
+  ];
+
+  document.getElementById("response").innerText = message;
+
+  teleport();
+}
+
+function teleport() {
+  const padding = 15;
+
+  const maxX = window.innerWidth - noButton.offsetWidth - padding;
+  const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+  const x = Math.random() * (maxX - padding) + padding;
+  const y = Math.random() * (maxY - padding) + padding;
+
+  noButton.style.left = x + "px";
+  noButton.style.top = y + "px";
+}
+
+function yes() {
+  document.getElementById("response").innerHTML =
+    "Well, looks like someone just made my Christmas a little better. Matcha is on me. 🌹💘";
+
+  noButton.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
